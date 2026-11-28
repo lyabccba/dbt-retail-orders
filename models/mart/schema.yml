@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "One row per order with its total amount and item count. Orders with no line items are kept, with amount and items set to 0."
+
+  - name: dim_customers
+    description: "One row per customer with completed-order count, total spend, and first/last order dates."
