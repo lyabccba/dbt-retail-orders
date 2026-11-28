@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: stg_orders
+    description: "cleaned orders, one row per order"
     columns:
       - name: order_id
         tests:
@@ -14,14 +15,33 @@ models:
                 values: ['completed', 'shipped', 'returned', 'cancelled']
 
   - name: stg_order_items
+    description: "cleaned order line items, one row per item"
     columns:
       - name: order_item_id
         tests:
           - unique
           - not_null
+
   - name: stg_customers
+    description: "cleaned customers, with first and last name combined into full_name"
     columns:
       - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_products
+    description: "cleaned products catalogue, one row per product"
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_payments
+    description: "cleaned payments, one row per payment"
+    columns:
+      - name: payment_id
         tests:
           - unique
           - not_null

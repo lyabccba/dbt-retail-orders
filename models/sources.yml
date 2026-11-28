@@ -7,3 +7,4 @@ sources:
       - name: order_items
       - name: customers
       - name: products
+      - name: payments
