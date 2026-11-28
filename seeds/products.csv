@@ -1,0 +1,101 @@
+product_id,product_name,category,unit_price
+1,Espresso Beans 1kg,Coffee,16.32
+2,Cold Brew Bottle,Coffee,44.48
+3,French Press,Coffee,50.14
+4,Pour Over Set,Coffee,52.5
+5,Coffee Grinder,Coffee,31.96
+6,Jasmine Green Tea 250g,Tea,69.19
+7,Oolong Tea 250g,Tea,42.61
+8,Chamomile Tea Box,Tea,74.27
+9,Matcha Powder 100g,Tea,80.81
+10,Tea Infuser,Tea,41.26
+11,Butter Croissant 4pk,Bakery,82.07
+12,Sourdough Loaf,Bakery,42.89
+13,Blueberry Muffin 6pk,Bakery,18.52
+14,Bagel Pack 6pk,Bakery,78.22
+15,Banana Bread,Bakery,43.25
+16,Trail Mix 500g,Snacks,68.89
+17,Dark Chocolate Bar,Snacks,76.38
+18,Sea Salt Chips,Snacks,28.56
+19,Roasted Almonds 400g,Snacks,71.09
+20,Granola Bar 12pk,Snacks,46.18
+21,Ceramic Mug,Kitchen,25.33
+22,Insulated Bottle 750ml,Kitchen,42.38
+23,Cutting Board,Kitchen,65.64
+24,Knife Set 5pc,Kitchen,24.92
+25,Storage Jar Set,Kitchen,33.54
+26,Espresso Beans 1kg (Variant 2),Coffee,80.9
+27,Cold Brew Bottle (Variant 2),Coffee,11.84
+28,French Press (Variant 2),Coffee,17.81
+29,Pour Over Set (Variant 2),Coffee,37.55
+30,Coffee Grinder (Variant 2),Coffee,17.98
+31,Jasmine Green Tea 250g (Variant 2),Tea,23.18
+32,Oolong Tea 250g (Variant 2),Tea,40.25
+33,Chamomile Tea Box (Variant 2),Tea,33.11
+34,Matcha Powder 100g (Variant 2),Tea,44.59
+35,Tea Infuser (Variant 2),Tea,10.28
+36,Butter Croissant 4pk (Variant 2),Bakery,75.79
+37,Sourdough Loaf (Variant 2),Bakery,38.1
+38,Blueberry Muffin 6pk (Variant 2),Bakery,70.42
+39,Bagel Pack 6pk (Variant 2),Bakery,85.41
+40,Banana Bread (Variant 2),Bakery,6.65
+41,Trail Mix 500g (Variant 2),Snacks,79.85
+42,Dark Chocolate Bar (Variant 2),Snacks,53.92
+43,Sea Salt Chips (Variant 2),Snacks,45.53
+44,Roasted Almonds 400g (Variant 2),Snacks,85.12
+45,Granola Bar 12pk (Variant 2),Snacks,30.37
+46,Ceramic Mug (Variant 2),Kitchen,38.14
+47,Insulated Bottle 750ml (Variant 2),Kitchen,80.78
+48,Cutting Board (Variant 2),Kitchen,76.03
+49,Knife Set 5pc (Variant 2),Kitchen,50.74
+50,Storage Jar Set (Variant 2),Kitchen,67.43
+51,Espresso Beans 1kg (Variant 3),Coffee,72.98
+52,Cold Brew Bottle (Variant 3),Coffee,81.3
+53,French Press (Variant 3),Coffee,46.49
+54,Pour Over Set (Variant 3),Coffee,28.19
+55,Coffee Grinder (Variant 3),Coffee,46.27
+56,Jasmine Green Tea 250g (Variant 3),Tea,38.04
+57,Oolong Tea 250g (Variant 3),Tea,61.84
+58,Chamomile Tea Box (Variant 3),Tea,72.83
+59,Matcha Powder 100g (Variant 3),Tea,66.55
+60,Tea Infuser (Variant 3),Tea,76.43
+61,Butter Croissant 4pk (Variant 3),Bakery,83.15
+62,Sourdough Loaf (Variant 3),Bakery,88.35
+63,Blueberry Muffin 6pk (Variant 3),Bakery,50.39
+64,Bagel Pack 6pk (Variant 3),Bakery,82.08
+65,Banana Bread (Variant 3),Bakery,55.3
+66,Trail Mix 500g (Variant 3),Snacks,61.34
+67,Dark Chocolate Bar (Variant 3),Snacks,12.13
+68,Sea Salt Chips (Variant 3),Snacks,41.42
+69,Roasted Almonds 400g (Variant 3),Snacks,78.67
+70,Granola Bar 12pk (Variant 3),Snacks,20.44
+71,Ceramic Mug (Variant 3),Kitchen,27.1
+72,Insulated Bottle 750ml (Variant 3),Kitchen,32.81
+73,Cutting Board (Variant 3),Kitchen,43.64
+74,Knife Set 5pc (Variant 3),Kitchen,33.68
+75,Storage Jar Set (Variant 3),Kitchen,79.76
+76,Espresso Beans 1kg (Variant 4),Coffee,28.64
+77,Cold Brew Bottle (Variant 4),Coffee,85.84
+78,French Press (Variant 4),Coffee,40.82
+79,Pour Over Set (Variant 4),Coffee,75.96
+80,Coffee Grinder (Variant 4),Coffee,44.97
+81,Jasmine Green Tea 250g (Variant 4),Tea,68.66
+82,Oolong Tea 250g (Variant 4),Tea,9.42
+83,Chamomile Tea Box (Variant 4),Tea,85.9
+84,Matcha Powder 100g (Variant 4),Tea,24.05
+85,Tea Infuser (Variant 4),Tea,10.82
+86,Butter Croissant 4pk (Variant 4),Bakery,86.36
+87,Sourdough Loaf (Variant 4),Bakery,8.41
+88,Blueberry Muffin 6pk (Variant 4),Bakery,7.63
+89,Bagel Pack 6pk (Variant 4),Bakery,26.01
+90,Banana Bread (Variant 4),Bakery,76.32
+91,Trail Mix 500g (Variant 4),Snacks,57.8
+92,Dark Chocolate Bar (Variant 4),Snacks,25.27
+93,Sea Salt Chips (Variant 4),Snacks,45.24
+94,Roasted Almonds 400g (Variant 4),Snacks,14.71
+95,Granola Bar 12pk (Variant 4),Snacks,85.55
+96,Ceramic Mug (Variant 4),Kitchen,44.52
+97,Insulated Bottle 750ml (Variant 4),Kitchen,26.77
+98,Cutting Board (Variant 4),Kitchen,36.35
+99,Knife Set 5pc (Variant 4),Kitchen,56.49
+100,Storage Jar Set (Variant 4),Kitchen,86.91
