@@ -1,7 +1,7 @@
 # dbt Retail Orders - Practice Project
 
-A hands-on dbt project that turns raw e-commerce order data into clean, tested stagin and mart models. 
-Built to learn dbt the way it is actually used in data-analyst roles: layered modelling, soruces, tests and docs
+A hands-on dbt project that turns raw e-commerce order data into clean, tested staging and mart models. 
+Built to learn dbt the way it is actually used in data-analyst roles: layered modelling, sources, tests and docs
 
 - Practice data only: 5 seed files are synthetic CSVs.
 - (100 rows each). generated for learning, no real customer data.
