@@ -45,3 +45,8 @@ models:
         tests:
           - unique
           - not_null
+      - name: payment_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['success', 'refunded']  
