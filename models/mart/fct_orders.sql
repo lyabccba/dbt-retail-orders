@@ -1,3 +1,8 @@
+{{ config(
+    materialized='incremental',
+    unique_key='order_id'
+) }}
+
 with orders as (
     select * from {{ ref('stg_orders') }}
 ),
@@ -25,3 +30,7 @@ select
 
 from orders o
 left join order_totals ot on o.order_id = ot.order_id
+
+{% if is_incremental() %}
+    where o.order_date > (select max(order_date) - interval '3 days' from {{ this }})
+{% endif %}
