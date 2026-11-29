@@ -7,12 +7,21 @@ Built to learn dbt the way it is actually used in data-analyst roles: layered mo
 - (100 rows each). generated for learning, no real customer data.
 
 
-## 
+## What is does
 
-- **Staging** ('models/staging/'): cleans and renames raw seeds, one model per source table, with a 'full_name' field built on 'stg_customers'.
-- **Marts** ('models/mart/'): `fct_orders` (one row per order, with the total amount) and `dim_customers` (one row per customer, with completed order count and lifetime spend).
-- **Tests**: 7/7 passing — `unique` + `not_null` on `order_id`, `order_item_id` and `customer_id`, plus `accepted_values` on order `status`.
-- **Docs / lineage**: `dbt docs` lineage verified end to end — seeds → staging → `fct_orders` → `dim_customers`.
+- **Staging** (`models/staging/`): five models, one per source table — `stg_orders`, `stg_order_items`, `stg_customers` (with a `full_name` field), `stg_products` and `stg_payments`. 
+  Each has a description and tests in `schemayml`.
+
+- **Marts** (`models/mart/`): `fct_orders` (one row per order, with the total amount), `dim_customers` (one row per customer, with completed order count and lifetime spend) and `monthly_sales` 
+  (one row per month: total orders,   completed orders, revenue from completed orders only, and average order value — newest month first).
+
+- **Macros** (`macros/sum_completed.sql`): `sum_completed(column)` packs the repeated `sum(case when status = 'completed' ...)` logic into one reusable template — pass `1` to count completed orders, 
+  pass `'order_amount'` to sum their revenue. `monthly_sales` is refactored to use it; the numbers are identical before and after (Dec 2025:  5 orders, 3 completed, 213.73 revenue, 71.24 average).
+
+- **Tests**: 12 passing — `unique` + `not_null` on `order_id`, `order_item_id`, `customer_id`, `product_id` and `payment_id`, plus `accepted_values` on order `status` (completed / shipped / returned /
+  cancelled) and `payment_status` (success / refunded).
+
+- **Docs / lineage**: `dbt docs` lineage verified end to end — seeds → staging → `fct_orders` → `dim_customers` / `monthly_sales`.
 
 
 ## Data
@@ -33,3 +42,57 @@ Edge case worth noting: 35 of the 100 orders have no line items (24 of them are 
 - DuckDB CLI 2.0.1 for ad-hoc exploration (SSMS-style table output)
 - VS Code + PowerShell on Windows; everything runs locally
 
+## Project structure
+
+my_dbt_project/
+├── models/
+│   ├── sources.yml
+│   ├── staging/
+│   │   ├── schema.yml
+│   │   ├── stg_orders.sql
+│   │   ├── stg_order_items.sql
+│   │   ├── stg_customers.sql
+│   │   ├── stg_products.sql
+│   │   └── stg_payments.sql
+│   └── mart/
+│       ├── schema.yml
+│       ├── fct_orders.sql
+│       ├── dim_customers.sql
+│       └── monthly_sales.sql
+├── macros/
+│   └── sum_completed.sql
+├── seeds/
+│   ├── customers.csv
+│   ├── products.csv
+│   ├── orders.csv
+│   ├── order_items.csv
+│   └── payments.csv
+└── dbt_project.yml
+
+## How to run
+
+dbt build         # build everything + run all 12 tests
+dbt build --select monthly_sales   # iterate on one model only
+dbt docs generate
+dbt docs serve  # lineage graph at localhost:8080
+
+Explore the data directly:
+
+.\duckdb my_dbt_project.duckdb
+select * from monthly_sales;
+
+## What I learned
+
+- Layered modelling: raw seeds → staging → marts, with `source()` and `ref()` keeping the dependency graph explicit.
+- Data testing in dbt, including the `accepted_values` argument-nesting gotcha (arguments must sit one level deeper than the test name).
+- Coalescing empty amounts to 0 so downstream spend metrics stay numeric. Reading lineage in `dbt docs` to verify the model graph before shipping.
+- Checking row-level logic before adding `group by` — verify the per-row `case` results first, then aggregate.
+- Macros compile to plain SQL before DuckDB ever sees them (`target/compiled/` holds the expanded SQL; never edit it by hand).
+- A mart has to earn its place: a pass-through copy of staging adds no value, so no `dim_products` — a mart is the dataset behind a report.
+- Iterate with `--select <model>`, run a full `dbt build` before pushing.
+
+## Next
+
+- Incremental models and snapshots (large-table refresh patterns).
+- Looker: connect the marts and build a simple view on top.
+- Resume: add the dbt line once the project is complete.
