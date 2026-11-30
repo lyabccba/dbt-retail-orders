@@ -12,8 +12,8 @@ Built to learn dbt the way it is actually used in data-analyst roles: layered mo
 - **Staging** (`models/staging/`): five models, one per source table — `stg_orders`, `stg_order_items`, `stg_customers` (with a `full_name` field), `stg_products` and `stg_payments`. 
   Each has a description and tests in `schemayml`.
 
-- **Marts** (`models/mart/`): `fct_orders` (one row per order, with the total amount), `dim_customers` (one row per customer, with completed order count and lifetime spend) and `monthly_sales` 
-  (one row per month: total orders,   completed orders, revenue from completed orders only, and average order value — newest month first).
+- **Marts** (`models/mart/`): `fct_orders` (one row per order, with the total amount; an incremental model keyed on 'order_id', with 3-days lookback on 'order_date'), 
+  `dim_customers` (one row per customer, with completed order count and lifetime spend) and `monthly_sales` (one row per month: total orders, completed orders, revenue from completed orders only, and average order value — newest month first).
 
 - **Macros** (`macros/sum_completed.sql`): `sum_completed(column)` packs the repeated `sum(case when status = 'completed' ...)` logic into one reusable template — pass `1` to count completed orders, 
   pass `'order_amount'` to sum their revenue. `monthly_sales` is refactored to use it; the numbers are identical before and after (Dec 2025:  5 orders, 3 completed, 213.73 revenue, 71.24 average).
@@ -32,7 +32,7 @@ Built to learn dbt the way it is actually used in data-analyst roles: layered mo
 | `products` | 100 | product catalogue |
 | `orders` | 100 | one row per order, with `status` |
 | `order_items` | 100 | line items; only 65 of the 100 orders have any |
-| `payments` | 100 | payment records |
+| `payments` | 100 | payment records; 'payment_status' is only success / refunded |
 
 Edge case worth noting: 35 of the 100 orders have no line items (24 of them are `completed`), so their amounts are coalesced to 0 in `fct_orders` instead of coming back as NULL.
 
@@ -61,6 +61,8 @@ my_dbt_project/
 │       └── monthly_sales.sql
 ├── macros/
 │   └── sum_completed.sql
+├──snapshots/
+    └──customers_snapshot.yml
 ├── seeds/
 │   ├── customers.csv
 │   ├── products.csv
@@ -73,6 +75,7 @@ my_dbt_project/
 
 dbt build         # build everything + run all 12 tests
 dbt build --select monthly_sales   # iterate on one model only
+dbt snapshot      # capture dimension history
 dbt docs generate
 dbt docs serve  # lineage graph at localhost:8080
 
@@ -85,14 +88,16 @@ select * from monthly_sales;
 
 - Layered modelling: raw seeds → staging → marts, with `source()` and `ref()` keeping the dependency graph explicit.
 - Data testing in dbt, including the `accepted_values` argument-nesting gotcha (arguments must sit one level deeper than the test name).
-- Coalescing empty amounts to 0 so downstream spend metrics stay numeric. Reading lineage in `dbt docs` to verify the model graph before shipping.
+- Coalescing empty amounts to 0 so downstream spend metrics stay numeric. 
+- Reading lineage in `dbt docs` to verify the model graph before shipping.
 - Checking row-level logic before adding `group by` — verify the per-row `case` results first, then aggregate.
 - Macros compile to plain SQL before DuckDB ever sees them (`target/compiled/` holds the expanded SQL; never edit it by hand).
 - A mart has to earn its place: a pass-through copy of staging adds no value, so no `dim_products` — a mart is the dataset behind a report.
 - Iterate with `--select <model>`, run a full `dbt build` before pushing.
+- Incremental models: merge on `unique_key` instead of rebuilding; the watermark filter falls back to `order_date` + lookback because the practice data has no `updated_at` column. A source row deleted from history survives incremental runs but not `--full-refresh` 
+  — that  experiment proves only the delta is processed.
 
 ## Next
 
-- Incremental models and snapshots (large-table refresh patterns).
-- Looker: connect the marts and build a simple view on top.
+- Snapshots: keep history on dimension tables (SCD Type 2).
 - Resume: add the dbt line once the project is complete.
