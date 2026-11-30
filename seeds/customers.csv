@@ -1,5 +1,5 @@
 customer_id,first_name,last_name,email,city,province,country,signup_date
-1,Joseph,Johnson,joseph.johnson1@example.com,Victoria,BC,Canada,2024-04-08
+1,Joseph,Johnson,joseph.johnson1@example.com,Vancouver,BC,Canada,2024-04-08
 2,Sarah,Singh,sarah.singh2@example.com,Markham,ON,Canada,2023-10-14
 3,Robert,Johnson,robert.johnson3@example.com,Markham,ON,Canada,2024-04-17
 4,Patricia,Yang,patricia.yang4@example.com,Mississauga,ON,Canada,2025-04-15

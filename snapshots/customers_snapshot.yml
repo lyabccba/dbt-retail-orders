@@ -1,0 +1,7 @@
+snapshots:
+  - name: customers_snapshot
+    relation: source('raw', 'customers')
+    config:
+      strategy: check
+      unique_key: customer_id
+      check_cols: all
